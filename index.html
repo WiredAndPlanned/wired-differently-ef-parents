@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="manifest" href='data:application/json,{"name":"Wired Differently — EF Parents","short_name":"EF Parents","start_url":".","display":"standalone","background_color":"%23F4F2FA","theme_color":"%238B7BE8","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%238B7BE8%27/%3E%3Cstop offset=%271%27 stop-color=%27%23B9A6F0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27512%27 height=%27512%27 rx=%27130%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27112%27 fill=%27none%27 stroke=%27white%27 stroke-width=%2730%27 stroke-linecap=%27round%27 stroke-dasharray=%27440 700%27 transform=%27rotate(-90 256 256)%27/%3E%3C/svg%3E","sizes":"512x512","type":"image/svg+xml"}]}'>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EF Parents">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 512 512%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%238B7BE8%27/%3E%3Cstop offset=%271%27 stop-color=%27%23B9A6F0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%27512%27 height=%27512%27 rx=%27130%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%27256%27 cy=%27256%27 r=%27112%27 fill=%27none%27 stroke=%27white%27 stroke-width=%2730%27 stroke-linecap=%27round%27 stroke-dasharray=%27440 700%27 transform=%27rotate(-90 256 256)%27/%3E%3C/svg%3E">
+<title>Wired Differently — EF Parents Edition</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   WIRED DIFFERENTLY — design system
+   Calm · premium · low cognitive load · native-feel
+═══════════════════════════════════════════════════════════ */
+:root{
+  /* — Calm lavender / ink core palette — */
+  --violet:#8B7BE8; --violet-deep:#6F5FD6; --violet-soft:#EDE9FB; --violet-mist:#F6F3FD;
+  --ink:#2A2740; --ink2:#5A5570; --ink3:#928DA8; --ink4:#C4BFD6;
+
+  /* — Gentle accent hues (one per function family) — */
+  --calm:#7FB5A6;   --calm-soft:#E6F2EF;     /* grounding / reset */
+  --warm:#E8A87C;   --warm-soft:#FBEEE4;     /* energy / body */
+  --rose:#D99BB5;   --rose-soft:#F8ECF1;     /* emotion */
+  --sky:#8FB3D9;    --sky-soft:#EAF1F9;      /* focus / time */
+  --gold:#D9C07F;   --gold-soft:#F7F1E0;     /* wins / done */
+
+  /* — Surfaces (LIGHT) — */
+  --bg:#F4F2FA; --bg2:#FBFAFE;
+  --card:#FFFFFF; --card2:#F8F6FD;
+  --hair:rgba(60,50,110,.06);
+  --shadow-sm:0 2px 8px rgba(70,55,130,.05);
+  --shadow:0 6px 22px rgba(70,55,130,.08),0 1px 3px rgba(70,55,130,.04);
+  --shadow-lg:0 14px 44px rgba(70,55,130,.14),0 4px 12px rgba(70,55,130,.06);
+  --shadow-violet:0 10px 30px rgba(123,107,232,.32);
+  --nav-bg:rgba(251,250,254,.78);
+  --grad:linear-gradient(135deg,#8B7BE8,#B9A6F0);
+  --grad-calm:linear-gradient(135deg,#FBFAFE,#F1EDFB);
+
+  /* — Spacing scale (8pt, generous) — */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s7:32px; --s8:40px; --s9:56px;
+  --r-sm:14px; --r:20px; --r-lg:28px; --r-xl:36px; --r-pill:999px;
+  --nav-h:80px;
+
+  /* — Springs — */
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+[data-theme="dark"]{
+  --violet:#A294F0; --violet-deep:#8B7BE8; --violet-soft:#2B2547; --violet-mist:#211C3A;
+  --ink:#F1EFFA; --ink2:#C7C2E0; --ink3:#8E88A8; --ink4:#56506E;
+  --calm-soft:#15302B; --warm-soft:#332217; --rose-soft:#31202A; --sky-soft:#19283A; --gold-soft:#302A18;
+  --bg:#100D1E; --bg2:#16122A; --card:#1B1733; --card2:#221C3D;
+  --hair:rgba(255,255,255,.06);
+  --shadow-sm:0 2px 8px rgba(0,0,0,.3);
+  --shadow:0 6px 22px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3);
+  --shadow-lg:0 14px 44px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.4);
+  --nav-bg:rgba(22,18,42,.8);
+  --grad-calm:linear-gradient(135deg,#1B1733,#241D42);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  transition:background .5s var(--ease),color .5s var(--ease);
+  letter-spacing:-.01em;
+}
+#app{display:flex;flex-direction:column;height:100dvh;max-width:560px;margin:0 auto;position:relative;background:var(--bg)}
+
+/* ── TOP BAR ── */
+#topbar{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + var(--s5)) var(--s6) var(--s3);flex-shrink:0;position:relative;z-index:5}
+#brand{display:flex;align-items:center;gap:var(--s3);min-width:0}
+#brand-logo{width:40px;height:40px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-violet);flex-shrink:0}
+#brand-logo svg{width:22px;height:22px}
+#brand-name{font-size:16px;font-weight:750;letter-spacing:-.3px;line-height:1.05;min-width:0}
+#brand-name small{display:block;font-size:10.5px;font-weight:550;color:var(--ink3);letter-spacing:.1px;margin-top:2px}
+.top-btn{width:44px;height:44px;border-radius:14px;border:none;background:var(--card);box-shadow:var(--shadow-sm);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:transform .35s var(--spring),background .4s;color:var(--ink)}
+.top-btn:active{transform:scale(.85)}
+
+/* ── SCREENS ── */
+#screens{flex:1;overflow:hidden;position:relative}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:var(--s2) var(--s6) calc(var(--nav-h) + var(--s7));display:none;-webkit-overflow-scrolling:touch}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:enter .5s var(--ease)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* stagger children for a lively feel */
+.screen.active > *{animation:rise .55s var(--ease) backwards}
+.screen.active > *:nth-child(1){animation-delay:.02s}
+.screen.active > *:nth-child(2){animation-delay:.07s}
+.screen.active > *:nth-child(3){animation-delay:.12s}
+.screen.active > *:nth-child(4){animation-delay:.17s}
+.screen.active > *:nth-child(5){animation-delay:.22s}
+.screen.active > *:nth-child(6){animation-delay:.27s}
+.screen.active > *:nth-child(n+7){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── TYPOGRAPHY / HEADERS ── */
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--violet);margin:var(--s4) 0 var(--s2)}
+.display{font-size:34px;font-weight:800;letter-spacing:-1.2px;line-height:1.05;margin-bottom:var(--s6)}
+.h-page{margin:var(--s2) 0 var(--s6)}
+.h-page h1{font-size:28px;font-weight:800;letter-spacing:-.8px;line-height:1.08}
+.h-page p{font-size:14.5px;font-weight:550;color:var(--ink3);margin-top:var(--s2);line-height:1.4}
+
+/* ── CARDS (soft, no borders) ── */
+.card{background:var(--card);border-radius:var(--r-lg);padding:var(--s6);box-shadow:var(--shadow);margin-bottom:var(--s4)}
+.card-lg{padding:var(--s7)}
+.card-soft{background:var(--card2);box-shadow:none}
+.card-title{font-size:13px;font-weight:750;letter-spacing:.1px;color:var(--ink2);margin-bottom:var(--s4);display:flex;align-items:center;gap:var(--s2)}
+.section{font-size:12.5px;font-weight:750;letter-spacing:.3px;text-transform:uppercase;color:var(--ink3);margin:var(--s7) var(--s2) var(--s4)}
+
+/* ── THE ONE THING (hero) ── */
+.hero{background:var(--grad);border-radius:var(--r-xl);padding:var(--s7) var(--s6);color:#fff;box-shadow:var(--shadow-violet);position:relative;overflow:hidden;margin-bottom:var(--s5)}
+.hero::after{content:"";position:absolute;top:-40%;right:-20%;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero-label{font-size:12.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;opacity:.85;margin-bottom:var(--s3);position:relative}
+.hero-value{font-size:23px;font-weight:750;line-height:1.25;letter-spacing:-.4px;position:relative;min-height:30px}
+.hero-empty{font-size:20px;font-weight:650;opacity:.7;position:relative}
+.hero-cta{margin-top:var(--s5);position:relative}
+
+/* ── BUTTONS ── */
+.btn{width:100%;border:none;border-radius:var(--r);padding:17px;font-size:16px;font-weight:750;font-family:inherit;cursor:pointer;transition:transform .3s var(--spring),filter .3s,box-shadow .3s;color:#fff;letter-spacing:-.1px}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--grad);box-shadow:var(--shadow-violet)}
+.btn-on-hero{background:rgba(255,255,255,.22);backdrop-filter:blur(10px);box-shadow:none}
+.btn-soft{background:var(--violet-soft);color:var(--violet-deep);box-shadow:none}
+.btn-ghost{background:transparent;color:var(--ink3);box-shadow:none;font-weight:650}
+.btn-sm{width:auto;padding:11px 18px;font-size:14px;border-radius:var(--r-sm)}
+
+/* ── INPUTS ── */
+.field{margin-bottom:var(--s5)}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:var(--s3);letter-spacing:0}
+.input,.ta,.select{width:100%;border:none;background:var(--card2);color:var(--ink);border-radius:var(--r);padding:16px 18px;font-size:16px;font-family:inherit;font-weight:600;outline:none;transition:box-shadow .3s var(--ease),background .3s}
+.input::placeholder,.ta::placeholder{color:var(--ink4);font-weight:550}
+.input:focus,.ta:focus,.select:focus{box-shadow:0 0 0 3px var(--violet-soft);background:var(--card)}
+.ta{resize:none;min-height:120px;line-height:1.55}
+.ta-lg{min-height:180px}
+.field-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+
+/* ── LIST ROWS (airy) ── */
+.row{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) 0}
+.row + .row{border-top:1px solid var(--hair)}
+.row-main{flex:1;min-width:0}
+.row-title{font-size:16px;font-weight:650;letter-spacing:-.2px;line-height:1.3}
+.row-sub{font-size:13px;font-weight:550;color:var(--ink3);margin-top:3px}
+.check{width:30px;height:30px;border-radius:11px;border:2px solid var(--ink4);background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .35s var(--spring)}
+.check svg{width:16px;height:16px;stroke:#fff;stroke-width:3.5;fill:none;opacity:0;transform:scale(.5);transition:all .3s var(--spring)}
+.check.on{background:var(--violet);border-color:var(--violet)}
+.check.on svg{opacity:1;transform:scale(1)}
+.del{width:34px;height:34px;border-radius:11px;border:none;background:transparent;color:var(--ink4);cursor:pointer;font-size:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.del:active{transform:scale(.8);color:var(--rose)}
+
+/* ── STAT TILES ── */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);margin-bottom:var(--s5)}
+.tile{background:var(--card);border-radius:var(--r-lg);padding:var(--s6);box-shadow:var(--shadow);cursor:pointer;transition:transform .3s var(--spring)}
+.tile:active{transform:scale(.97)}
+.tile-ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:var(--s4)}
+.tile-val{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1}
+.tile-lbl{font-size:13px;font-weight:600;color:var(--ink3);margin-top:var(--s2)}
+
+/* ── PROGRESS RING ── */
+.ring-wrap{display:flex;align-items:center;justify-content:center;position:relative}
+.ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--card2);stroke-width:11}
+.ring-fg{fill:none;stroke:var(--violet);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1s var(--ease)}
+.ring-center{position:absolute;text-align:center}
+.ring-num{font-size:30px;font-weight:800;letter-spacing:-1px}
+.ring-lbl{font-size:12px;font-weight:600;color:var(--ink3);margin-top:2px}
+
+/* ── BAR ── */
+.bar{height:10px;border-radius:var(--r-pill);background:var(--card2);overflow:hidden;margin-top:var(--s3)}
+.bar-fill{height:100%;border-radius:var(--r-pill);background:var(--grad);transition:width .9s var(--ease)}
+
+/* ── CHIPS / SEGMENTED ── */
+.seg{display:flex;background:var(--card2);border-radius:var(--r);padding:5px;gap:4px;margin-bottom:var(--s5)}
+.seg-btn{flex:1;border:none;background:transparent;color:var(--ink3);font-size:13.5px;font-weight:700;padding:11px;border-radius:var(--r-sm);cursor:pointer;font-family:inherit;transition:all .35s var(--ease)}
+.seg-btn.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.chip{padding:9px 15px;border-radius:var(--r-pill);font-size:13.5px;font-weight:700;border:none;cursor:pointer;background:var(--card2);color:var(--ink2);font-family:inherit;transition:all .3s var(--spring)}
+.chip.on{background:var(--violet);color:#fff;transform:scale(1.04)}
+.chip:active{transform:scale(.94)}
+
+/* ── EMPTY STATES (warm) ── */
+.empty{text-align:center;padding:var(--s9) var(--s6)}
+.empty-art{width:84px;height:84px;border-radius:26px;background:var(--grad-calm);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto var(--s5);box-shadow:var(--shadow-sm)}
+.empty-t{font-size:18px;font-weight:750;color:var(--ink);margin-bottom:var(--s2);letter-spacing:-.3px}
+.empty-s{font-size:14.5px;font-weight:550;color:var(--ink3);line-height:1.5;max-width:260px;margin:0 auto}
+
+/* ── EMOTION / MOOD SCALE ── */
+.scale{display:flex;gap:var(--s2);justify-content:space-between}
+.scale-opt{flex:1;aspect-ratio:1;border-radius:var(--r);border:none;background:var(--card2);cursor:pointer;font-size:30px;display:flex;align-items:center;justify-content:center;transition:all .35s var(--spring)}
+.scale-opt.on{background:var(--violet-soft);transform:scale(1.1);box-shadow:var(--shadow-sm)}
+
+/* ── FAB ── */
+.fab{position:absolute;right:var(--s6);bottom:calc(var(--nav-h) + var(--s5));width:62px;height:62px;border-radius:21px;border:none;background:var(--grad);color:#fff;cursor:pointer;box-shadow:var(--shadow-violet);display:none;align-items:center;justify-content:center;z-index:20;transition:transform .4s var(--spring)}
+.fab:active{transform:scale(.88) rotate(90deg)}
+.fab svg{width:28px;height:28px;stroke:#fff;stroke-width:2.5;fill:none}
+
+/* ── BOTTOM NAV ── */
+#nav{position:absolute;left:0;right:0;bottom:0;height:calc(var(--nav-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;background:var(--nav-bg);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);z-index:15}
+.nav-item{flex:1;border:none;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink4);font-family:inherit;transition:color .35s;padding-top:var(--s3)}
+.nav-ic{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.nav-ic svg{width:25px;height:25px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .4s var(--spring)}
+.nav-lbl{font-size:10.5px;font-weight:700;letter-spacing:.1px}
+.nav-item.on{color:var(--violet)}
+.nav-item.on .nav-ic svg{transform:translateY(-3px) scale(1.12)}
+
+/* ── SHEET ── */
+.sheet-ov{position:fixed;inset:0;background:rgba(30,22,60,.42);backdrop-filter:blur(6px);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.sheet-ov.open{display:flex;animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:560px;background:var(--bg2);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:var(--s3) var(--s6) calc(env(safe-area-inset-bottom,0px) + var(--s7));max-height:92vh;overflow-y:auto;animation:rise-sheet .5s var(--ease)}
+.sheet::-webkit-scrollbar{display:none}
+@keyframes rise-sheet{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.grip{width:44px;height:5px;border-radius:3px;background:var(--ink4);margin:var(--s2) auto var(--s6);opacity:.5}
+.sheet-title{font-size:23px;font-weight:800;letter-spacing:-.6px;margin-bottom:var(--s6)}
+
+/* ── GUIDED FLOW (overwhelm reset) ── */
+.guided{text-align:center;padding:var(--s6) 0}
+.guided-step{font-size:13px;font-weight:700;color:var(--violet);letter-spacing:.4px;text-transform:uppercase;margin-bottom:var(--s4)}
+.guided-q{font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.2;margin-bottom:var(--s7)}
+.guided-dots{display:flex;gap:var(--s2);justify-content:center;margin-top:var(--s7)}
+.gdot{width:8px;height:8px;border-radius:50%;background:var(--ink4);transition:all .4s var(--spring)}
+.gdot.on{background:var(--violet);width:24px;border-radius:4px}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + var(--s5));left:50%;transform:translateX(-50%) translateY(-20px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:var(--r-pill);font-size:14px;font-weight:700;z-index:90;opacity:0;transition:all .4s var(--spring);pointer-events:none;box-shadow:var(--shadow-lg)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── MISC ── */
+.kv{display:flex;justify-content:space-between;align-items:center;padding:var(--s4) 0;font-size:15px}
+.kv + .kv{border-top:1px solid var(--hair)}
+.kv-k{font-weight:600;color:var(--ink2)}
+.kv-v{font-weight:750}
+.note{font-size:13.5px;font-weight:550;color:var(--ink3);line-height:1.55}
+.pill-tag{display:inline-block;padding:5px 12px;border-radius:var(--r-pill);font-size:12px;font-weight:700}
+.fade-in{animation:rise .5s var(--ease)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.pop{animation:pop .45s var(--spring)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+@keyframes breathe{0%,100%{transform:scale(.78)}45%,55%{transform:scale(1.12)}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="topbar">
+    <div id="brand">
+      <div id="brand-logo"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="34 60" transform="rotate(-90 12 12)"/></svg></div>
+      <div id="brand-name">Wired Differently<small>parents edition · built for your brain</small></div>
+    </div>
+    <button class="top-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <div id="screens">
+    <div class="screen active" id="s-today"></div>
+    <div class="screen" id="s-brain"></div>
+    <div class="screen" id="s-focus"></div>
+    <div class="screen" id="s-decompose"></div>
+    <div class="screen" id="s-time"></div>
+    <div class="screen" id="s-weekly"></div>
+    <div class="screen" id="s-waiting"></div>
+    <div class="screen" id="s-reset"></div>
+    <div class="screen" id="s-done"></div>
+    <div class="screen" id="s-energy"></div>
+    <div class="screen" id="s-impulse"></div>
+    <div class="screen" id="s-habit"></div>
+    <div class="screen" id="s-emotion"></div>
+    <div class="screen" id="s-projects"></div>
+    <div class="screen" id="s-patterns"></div>
+    <div class="screen" id="s-famdash"></div>
+    <div class="screen" id="s-calendar"></div>
+    <div class="screen" id="s-kids"></div>
+    <div class="screen" id="s-mealshop"></div>
+    <div class="screen" id="s-health"></div>
+    <div class="screen" id="s-selfcare"></div>
+    <div class="screen" id="s-settings"></div>
+    <div class="screen" id="s-more"></div>
+  </div>
+
+  <button class="fab" id="fab-main" onclick="fabAction()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+  <nav id="nav">
+    <button class="nav-item on" data-s="today" onclick="nav('today',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <span class="nav-lbl">Today</span>
+    </button>
+    <button class="nav-item" data-s="brain" onclick="nav('brain',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 0"/></svg></span>
+      <span class="nav-lbl">Capture</span>
+    </button>
+    <button class="nav-item" data-s="reset" onclick="nav('reset',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg></span>
+      <span class="nav-lbl">Reset</span>
+    </button>
+    <button class="nav-item" data-s="more" onclick="nav('more',this)">
+      <span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></span>
+      <span class="nav-lbl">More</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast">Saved</div>
+</div>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   WIRED DIFFERENTLY — Executive Function Planner
+   Calm, offline, private. Saved on-device only.
+═══════════════════════════════════════════════════════════ */
+const Store=(()=>{ let mem={}; const KEY='wired_differently_ef_v1';
+  return{ load(){try{const r=localStorage.getItem(KEY);if(r)mem=JSON.parse(r);}catch(e){}return mem;},
+    save(){try{localStorage.setItem(KEY,JSON.stringify(mem));}catch(e){}}, set(d){mem=d;this.save();} };})();
+
+function seed(){
+  return {
+    theme:'light',
+    name:'',
+    today:{ date:'', oneThing:'', firstStep:'', feeling:'', done:false },
+    log:[],            /* daily history: {date, oneThing, done} */
+    brain:[],          /* {text, ts, sent} */
+    focus:{ task:'', why:'', steps:[] },  /* current focus task */
+    decompose:{ task:'', steps:[] },      /* {text, done} */
+    time:[],           /* {task, est, actual} */
+    weekly:{ priority:'', protect:'', no:'', selfcare:'' },
+    waiting:[],        /* {what, who, since, status} */
+    done:[],           /* {text, ts, cat} */
+    energy:{},         /* {'YYYY-MM-DD': {am, mid, pm, eve}} */
+    impulse:[],        /* {what, emotion, waited, ts} */
+    habits:[ {name:'', anchor:'', days:[false,false,false,false,false,false,false]},
+             {name:'', anchor:'', days:[false,false,false,false,false,false,false]},
+             {name:'', anchor:'', days:[false,false,false,false,false,false,false]} ],
+    emotion:[],        /* {date, feeling, energy, note} */
+    projects:[],       /* {name, status, next, energy} */
+    patterns:[],       /* weekly: {wk, focus, energy, mood, note} */
+    /* Parents Edition */
+    kids:[],           /* {name, color} child profiles */
+    events:[],         /* {title, date, who, time} */
+    kidtasks:[],       /* {kidId, text, kind, done} */
+    mealplan:{ days:[
+      {d:'Mon',meal:''},{d:'Tue',meal:''},{d:'Wed',meal:''},{d:'Thu',meal:''},
+      {d:'Fri',meal:''},{d:'Sat',meal:''},{d:'Sun',meal:''} ] },
+    shopping:[],       /* {item, got} */
+    appts:[],          /* {who, what, date, place} */
+    meds:[],           /* {who, name, schedule} */
+    selfcare:{ done:{}, ideas:[
+      'Drink a full glass of water','Step outside for 5 minutes','Sit down with a hot drink — while it’s hot',
+      'Text a friend back','Five slow breaths','Go to bed 20 minutes earlier','Ask for help with one thing today' ] },
+  };
+}
+let D=seed();
+const WK=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const DN=['M','T','W','T','F','S','S'];
+
+function persist(){ Store.set(D); toast('Saved'); }
+let toastTimer=null;
+function toast(msg){ const t=document.getElementById('toast'); if(!t)return; t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),1100); }
+
+/* tab registry for More + routing */
+const TABS=[
+  {id:'today',    name:'Today',          emoji:'🎯', sub:'Your one thing',          grp:'focus'},
+  {id:'brain',    name:'Brain Dump',     emoji:'🧠', sub:'Empty your head',         grp:'focus'},
+  {id:'focus',    name:'Focus',          emoji:'🔍', sub:'Start the task',          grp:'focus'},
+  {id:'decompose',name:'Task Breaker',   emoji:'🧩', sub:'Big task → tiny steps',   grp:'focus'},
+  {id:'time',     name:'Time Sense',     emoji:'⏱️', sub:'Guess vs reality',        grp:'focus'},
+  {id:'weekly',   name:'My Week',        emoji:'📅', sub:'One priority, protected',  grp:'focus'},
+  {id:'waiting',  name:'Waiting On',     emoji:'⏳', sub:'Nothing slips away',       grp:'track'},
+  {id:'reset',    name:'Overwhelm Reset',emoji:'🌊', sub:'When it\u2019s too much',  grp:'care'},
+  {id:'done',     name:'Done List',      emoji:'✨', sub:'Proof you showed up',      grp:'care'},
+  {id:'energy',   name:'Energy',         emoji:'🔋', sub:'Find your peak hours',     grp:'track'},
+  {id:'impulse',  name:'Impulse Pause',  emoji:'🛑', sub:'Sleep on it first',        grp:'care'},
+  {id:'habit',    name:'Habit Anchor',   emoji:'⚓', sub:'Just three, stacked',      grp:'track'},
+  {id:'emotion',  name:'Check-in',       emoji:'💗', sub:'Name it to tame it',       grp:'care'},
+  {id:'projects', name:'Projects',       emoji:'🗂️', sub:'All in one place',         grp:'track'},
+  {id:'patterns', name:'Patterns',       emoji:'📈', sub:'Spot your rhythm',         grp:'track'},
+  {id:'famdash',    name:'Family',          emoji:'🏡', sub:'Everyone, at a glance',     grp:'family'},
+  {id:'calendar',   name:'Family Calendar', emoji:'📅', sub:'Who’s doing what, when',  grp:'family'},
+  {id:'kids',       name:'Kids Planner',    emoji:'🎒', sub:'School, clubs, to-dos',     grp:'family'},
+  {id:'mealshop',   name:'Meals & Shopping', emoji:'🥣', sub:'Plan once, shop once',     grp:'family'},
+  {id:'health',     name:'Health',          emoji:'🩺', sub:'Appointments & meds',       grp:'family'},
+  {id:'selfcare',   name:'Your Self-Care',  emoji:'❤️', sub:'You matter too',           grp:'family'},
+  {id:'settings', name:'Settings',       emoji:'⚙️', sub:'Make it yours',            grp:'sys'},
+];
+
+/* helpers */
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function check(){return '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';}
+function pageHead(id){const t=TABS.find(x=>x.id===id);return `<div class="h-page"><h1>${t.name}</h1><p>${t.sub}</p></div>`;}
+function empty(emoji,t,s){return `<div class="empty"><div class="empty-art">${emoji}</div><div class="empty-t">${t}</div><div class="empty-s">${s}</div></div>`;}
+
+/* sheets */
+function openSheet(id){document.getElementById(id).classList.add('open');}
+function closeSheet(id){document.getElementById(id).classList.remove('open');}
+
+/* theme */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('theme-btn').textContent=t==='dark'?'☀️':'🌙';}
+function toggleTheme(){D.theme=(D.theme==='dark')?'light':'dark';applyTheme(D.theme);persist();}
+
+/* nav */
+let curScreen='today';
+const FAB_TABS={brain:'focusBrainInput',waiting:'sheetWaiting',done:'sheetDone',impulse:'sheetImpulse',projects:'sheetProject',time:'sheetTime',calendar:'sheetEvent',kids:'sheetKidTask',health:'sheetAppt'};
+function setFab(name){const f=document.getElementById('fab-main');f.style.display=FAB_TABS[name]?'flex':'none';}
+function fabAction(){const fn=FAB_TABS[curScreen];if(fn&&window[fn])window[fn]();}
+function nav(name,btn){
+  if(name==='more')renderMore();
+  const R={today:renderToday,brain:renderBrain,focus:renderFocus,decompose:renderDecompose,time:renderTime,
+    weekly:renderWeekly,waiting:renderWaiting,reset:renderReset,done:renderDone,energy:renderEnergy,
+    impulse:renderImpulse,habit:renderHabit,emotion:renderEmotion,projects:renderProjects,patterns:renderPatterns,famdash:renderFamDash,calendar:renderCalendar,kids:renderKids,mealshop:renderMealShop,health:renderHealth,selfcare:renderSelfCare,settings:renderSettings};
+  if(R[name])R[name]();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('on'));
+  const target=document.getElementById('s-'+name);
+  if(target){target.classList.add('active');target.scrollTop=0;}
+  const mainNav=['today','brain','reset','more'];
+  const navName=mainNav.includes(name)?name:'more';
+  const nb=document.querySelector('.nav-item[data-s="'+navName+'"]');
+  if(nb)nb.classList.add('on');
+  curScreen=name; setFab(name);
+}
+
+function deepMerge(base,over){
+  const out=Array.isArray(base)?base.slice():Object.assign({},base);
+  for(const k in over){
+    if(over[k]&&typeof over[k]==='object'&&!Array.isArray(over[k])&&typeof base[k]==='object'&&!Array.isArray(base[k])) out[k]=deepMerge(base[k],over[k]);
+    else out[k]=over[k];
+  } return out;
+}
+function renderAll(){
+  renderToday();renderBrain();renderFocus();renderDecompose();renderTime();renderWeekly();
+  renderWaiting();renderReset();renderDone();renderEnergy();renderImpulse();renderHabit();
+  renderEmotion();renderProjects();renderPatterns();
+  renderFamDash();renderCalendar();renderKids();renderMealShop();renderHealth();renderSelfCare();
+  renderSettings();
+}
+
+/* ═══════════ TODAY ═══════════ */
+function renderToday(){
+  const now=new Date(), h=now.getHours();
+  const greet=h<12?'Morning':h<17?'Afternoon':'Evening';
+  const name=D.name||'';
+  const t=D.today;
+  if(t.date!==todayISO()){ /* new day: archive yesterday, soft reset */
+    if(t.date&&t.oneThing) D.log.unshift({date:t.date,oneThing:t.oneThing,done:t.done});
+    D.today={date:todayISO(),oneThing:'',firstStep:'',feeling:'',done:false}; Store.save();
+  }
+  const hasOne=!!D.today.oneThing;
+  const feelings=['😌 Calm','😰 Anxious','🪫 Low','🌀 Scattered','🔥 Motivated','😶 Flat'];
+  document.getElementById('s-today').innerHTML=`
+    <div class="eyebrow">${now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div>
+    <div class="display">${greet}${name?',<br>'+esc(name):''} ✨</div>
+
+    <div class="hero">
+      <div class="hero-label">My one thing today</div>
+      ${hasOne
+        ? `<div class="hero-value">${esc(D.today.oneThing)}</div>
+           ${D.today.firstStep?`<div style="margin-top:14px;font-size:15px;font-weight:600;opacity:.9;position:relative">↳ first step: ${esc(D.today.firstStep)}</div>`:''}
+           <div class="hero-cta"><button class="btn ${D.today.done?'btn-on-hero':'btn-on-hero'}" onclick="toggleToday()">${D.today.done?'✓ Done — nice work':'Mark as done'}</button></div>`
+        : `<div class="hero-empty">What\u2019s the one thing that would make today feel like a win?</div>
+           <div class="hero-cta"><button class="btn btn-on-hero" onclick="sheetOneThing()">Set my one thing</button></div>`}
+    </div>
+
+    <div class="tiles">
+      <div class="tile" onclick="nav('brain')">
+        <div class="tile-ic" style="background:var(--violet-soft)">🧠</div>
+        <div class="tile-val">${D.brain.length}</div>
+        <div class="tile-lbl">In your head</div>
+      </div>
+      <div class="tile" onclick="nav('done')">
+        <div class="tile-ic" style="background:var(--gold-soft)">✨</div>
+        <div class="tile-val">${D.done.filter(x=>x.ts&&new Date(x.ts).toDateString()===now.toDateString()).length}</div>
+        <div class="tile-lbl">Done today</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">How are you arriving today?</div>
+      <div class="chips">
+        ${feelings.map(f=>`<button class="chip ${D.today.feeling===f?'on':''}" onclick="setFeeling('${f}')">${f}</button>`).join('')}
+      </div>
+    </div>
+
+    <button class="btn btn-soft" onclick="nav('reset')">🌊 Feeling overwhelmed? Start a reset</button>
+  `;
+}
+function sheetOneThing(){ document.getElementById('ot-thing').value=D.today.oneThing||''; document.getElementById('ot-step').value=D.today.firstStep||''; openSheet('sheet-onething'); }
+function saveOneThing(){ D.today.oneThing=document.getElementById('ot-thing').value.trim(); D.today.firstStep=document.getElementById('ot-step').value.trim(); D.today.date=todayISO(); persist(); closeSheet('sheet-onething'); renderToday(); }
+function toggleToday(){ D.today.done=!D.today.done; persist(); renderToday(); if(D.today.done)burst(); }
+function setFeeling(f){ D.today.feeling=(D.today.feeling===f?'':f); persist(); renderToday(); }
+
+/* tiny confetti-free celebration: pop the hero */
+function burst(){ const h=document.querySelector('#s-today .hero'); if(h){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');} toast('One thing done 🎉'); }
+
+/* ═══════════ BRAIN DUMP ═══════════ */
+function renderBrain(){
+  document.getElementById('s-brain').innerHTML=`
+    ${pageHead('brain')}
+    <div class="card card-lg">
+      <textarea class="ta ta-lg" id="brain-in" placeholder="Let it all out…&#10;&#10;A task, a worry, a half-thought, a random idea. No order needed. Just empty your head onto the page."></textarea>
+      <button class="btn btn-primary" style="margin-top:var(--s4)" onclick="addBrain()">Add to the pile</button>
+    </div>
+    ${D.brain.length
+      ? `<div class="section">${D.brain.length} thought${D.brain.length>1?'s':''} captured</div>` +
+        D.brain.map((b,i)=>`
+        <div class="card fade-in" style="display:flex;gap:var(--s4);align-items:flex-start">
+          <div style="flex:1"><div style="font-size:16px;font-weight:600;line-height:1.5">${esc(b.text)}</div>
+          <div class="row-sub" style="margin-top:8px">${new Date(b.ts).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div></div>
+          <button class="del" onclick="delBrain(${i})">✕</button>
+        </div>`).join('')
+      : empty('🧠','Your head is clear','Whenever thoughts pile up, come here and let them out. No structure required.')}
+  `;
+}
+function focusBrainInput(){ const el=document.getElementById('brain-in'); if(el)el.focus(); }
+function addBrain(){ const el=document.getElementById('brain-in'); const t=(el?el.value:'').trim(); if(!t){if(el)el.focus();return;} D.brain.unshift({text:t,ts:Date.now()}); persist(); renderBrain(); }
+function delBrain(i){ D.brain.splice(i,1); persist(); renderBrain(); }
+
+/* ═══════════ FOCUS ═══════════ */
+function renderFocus(){
+  const f=D.focus;
+  const hasTask=!!f.task;
+  const total=f.steps.length, done=f.steps.filter(s=>s.done).length;
+  document.getElementById('s-focus').innerHTML=`
+    ${pageHead('focus')}
+    ${hasTask?`
+      <div class="card card-lg">
+        <div class="card-title">Focusing on</div>
+        <div style="font-size:22px;font-weight:750;letter-spacing:-.4px;line-height:1.25">${esc(f.task)}</div>
+        ${f.why?`<div class="note" style="margin-top:10px">Why it matters: ${esc(f.why)}</div>`:''}
+        ${total?`<div class="bar"><div class="bar-fill" style="width:${Math.round(done/total*100)}%"></div></div>
+          <div class="row-sub" style="margin-top:10px;text-align:center">${done} of ${total} steps</div>`:''}
+      </div>
+      ${total?`<div class="card">${f.steps.map((s,i)=>`
+        <div class="row"><button class="check ${s.done?'on':''}" onclick="toggleFocusStep(${i})">${check()}</button>
+        <div class="row-main"><div class="row-title" style="${s.done?'color:var(--ink3);text-decoration:line-through':''}">${esc(s.text)}</div></div></div>`).join('')}
+        <button class="btn btn-soft" style="margin-top:var(--s4)" onclick="addFocusStep()">+ Add a step</button></div>`
+        :`<button class="btn btn-soft" onclick="addFocusStep()">+ Break it into steps</button>`}
+      <button class="btn btn-ghost" style="margin-top:var(--s3)" onclick="clearFocus()">Choose a different task</button>
+    `:`
+      <div class="card card-lg" style="text-align:center">
+        <div class="empty-art" style="margin-bottom:var(--s5)">🔍</div>
+        <div class="empty-t">One task. Full attention.</div>
+        <div class="empty-s" style="margin-bottom:var(--s6)">Pick the single thing you\u2019ll focus on right now. Everything else can wait.</div>
+        <button class="btn btn-primary" onclick="sheetFocus()">Choose my focus</button>
+      </div>
+    `}
+  `;
+}
+function sheetFocus(){ document.getElementById('fc-task').value=D.focus.task||''; document.getElementById('fc-why').value=D.focus.why||''; openSheet('sheet-focus'); }
+function saveFocus(){ D.focus.task=document.getElementById('fc-task').value.trim(); D.focus.why=document.getElementById('fc-why').value.trim(); persist(); closeSheet('sheet-focus'); renderFocus(); }
+function addFocusStep(){ const s=prompt('Next tiny step:'); if(s&&s.trim()){D.focus.steps.push({text:s.trim(),done:false});persist();renderFocus();} }
+function toggleFocusStep(i){ D.focus.steps[i].done=!D.focus.steps[i].done; persist(); renderFocus(); }
+function clearFocus(){ D.focus={task:'',why:'',steps:[]}; persist(); renderFocus(); }
+
+/* ═══════════ TASK BREAKER ═══════════ */
+function renderDecompose(){
+  const d=D.decompose; const total=d.steps.length, done=d.steps.filter(s=>s.done).length;
+  document.getElementById('s-decompose').innerHTML=`
+    ${pageHead('decompose')}
+    <div class="card card-lg">
+      <div class="field" style="margin:0"><label>The task that feels too big</label>
+      <input class="input" id="dc-task" placeholder="e.g. Write the report" value="${esc(d.task)}" onchange="setDecTask(this.value)"></div>
+    </div>
+    ${d.task?`
+      <div class="section">Tiny steps</div>
+      ${total?`<div class="card">${d.steps.map((s,i)=>`
+        <div class="row"><button class="check ${s.done?'on':''}" onclick="toggleDecStep(${i})">${check()}</button>
+        <div class="row-main"><div class="row-title" style="${s.done?'color:var(--ink3);text-decoration:line-through':''}">${esc(s.text)}</div></div>
+        <button class="del" onclick="delDecStep(${i})">✕</button></div>`).join('')}
+        ${total?`<div class="bar"><div class="bar-fill" style="width:${Math.round(done/total*100)}%"></div></div>`:''}
+        </div>`:''}
+      <div class="card"><div class="field" style="margin:0">
+        <input class="input" id="dc-step" placeholder="+ Add a step so small it feels easy" onkeydown="if(event.key==='Enter')addDecStep()">
+      </div></div>
+      <div class="note" style="text-align:center;padding:0 var(--s4)">If a step still feels heavy, break it down again. There\u2019s no step too small.</div>
+    `:empty('🧩','Big tasks shrink when split','Name the task above, then turn it into steps so small your brain can\u2019t say no.')}
+  `;
+}
+function setDecTask(v){ D.decompose.task=v; persist(); renderDecompose(); }
+function addDecStep(){ const el=document.getElementById('dc-step'); const v=el.value.trim(); if(!v)return; D.decompose.steps.push({text:v,done:false}); persist(); renderDecompose(); }
+function toggleDecStep(i){ D.decompose.steps[i].done=!D.decompose.steps[i].done; persist(); renderDecompose(); }
+function delDecStep(i){ D.decompose.steps.splice(i,1); persist(); renderDecompose(); }
+
+/* ═══════════ TIME SENSE ═══════════ */
+function renderTime(){
+  const rows=D.time;
+  const withBoth=rows.filter(r=>r.est&&r.actual);
+  const avgRatio=withBoth.length?(withBoth.reduce((s,r)=>s+r.actual/r.est,0)/withBoth.length):0;
+  document.getElementById('s-time').innerHTML=`
+    ${pageHead('time')}
+    ${withBoth.length?`
+      <div class="card card-lg" style="text-align:center">
+        <div class="card-title" style="justify-content:center">Your time reality check</div>
+        <div style="font-size:44px;font-weight:850;letter-spacing:-1.5px;color:var(--violet)">${avgRatio.toFixed(1)}×</div>
+        <div class="note" style="margin-top:6px">Things take about ${avgRatio.toFixed(1)}× longer than you guess.<br>${avgRatio>1.2?'Try adding a buffer next time.':'You\u2019re estimating well.'}</div>
+      </div>`:''}
+    ${rows.length?`<div class="card">${rows.map((r,i)=>{
+      const ratio=r.est&&r.actual?(r.actual/r.est):null;
+      return `<div class="row"><div class="row-main"><div class="row-title">${esc(r.task)}</div>
+      <div class="row-sub">guessed ${r.est||'—'}m · actual ${r.actual||'—'}m${ratio?` · <span style="color:var(--violet);font-weight:700">${ratio.toFixed(1)}×</span>`:''}</div></div>
+      <button class="del" onclick="delTime(${i})">✕</button></div>`;}).join('')}</div>`
+      :empty('⏱️','Time blindness is real','Log what you guess a task will take, then what it actually took. Your brain learns the gap.')}
+  `;
+}
+function sheetTime(){ openSheet('sheet-time'); }
+function addTime(){ const task=document.getElementById('tm-task').value.trim(); if(!task)return; D.time.unshift({task,est:Number(document.getElementById('tm-est').value)||0,actual:Number(document.getElementById('tm-act').value)||0}); persist(); document.getElementById('tm-task').value='';document.getElementById('tm-est').value='';document.getElementById('tm-act').value=''; closeSheet('sheet-time'); renderTime(); }
+function delTime(i){ D.time.splice(i,1); persist(); renderTime(); }
+
+/* ═══════════ MY WEEK ═══════════ */
+function renderWeekly(){
+  const w=D.weekly;
+  const fields=[
+    {k:'priority',ic:'🎯',label:'My one priority this week',ph:'The thing that matters most'},
+    {k:'protect',ic:'🛡️',label:'Time I\u2019m protecting',ph:'For deep, focused work'},
+    {k:'no',ic:'🚫',label:'What I\u2019m saying no to',ph:'To protect my energy'},
+    {k:'selfcare',ic:'💗',label:'My non-negotiable',ph:'One thing just for me'},
+  ];
+  document.getElementById('s-weekly').innerHTML=`
+    ${pageHead('weekly')}
+    ${fields.map(f=>`
+      <div class="card">
+        <div class="card-title">${f.ic} ${f.label}</div>
+        <input class="input" placeholder="${f.ph}" value="${esc(w[f.k])}" onchange="setWeekly('${f.k}',this.value)">
+      </div>`).join('')}
+    <div class="note" style="text-align:center;padding:0 var(--s4)">A calm week isn\u2019t an empty one. It\u2019s one with clear priorities and protected edges.</div>
+  `;
+}
+function setWeekly(k,v){ D.weekly[k]=v; persist(); }
+
+/* ═══════════ WAITING ON ═══════════ */
+function renderWaiting(){
+  const w=D.waiting;
+  document.getElementById('s-waiting').innerHTML=`
+    ${pageHead('waiting')}
+    ${w.length?`<div class="card">${w.map((x,i)=>`
+      <div class="row"><div class="tile-ic" style="width:40px;height:40px;margin:0;background:var(--sky-soft);font-size:18px">⏳</div>
+      <div class="row-main"><div class="row-title">${esc(x.what)}</div><div class="row-sub">${x.who?'from '+esc(x.who):''}${x.since?' · since '+esc(x.since):''}</div></div>
+      <button class="del" onclick="delWaiting(${i})">✓</button></div>`).join('')}</div>`
+      :empty('⏳','Nothing falls through','Track what you\u2019re waiting on from others, so it never disappears from your mind.')}
+  `;
+}
+function sheetWaiting(){ document.getElementById('wt-since').value=todayISO(); openSheet('sheet-waiting'); }
+function addWaiting(){ const what=document.getElementById('wt-what').value.trim(); if(!what)return; D.waiting.push({what,who:document.getElementById('wt-who').value.trim(),since:document.getElementById('wt-since').value,status:'waiting'}); persist(); document.getElementById('wt-what').value='';document.getElementById('wt-who').value=''; closeSheet('sheet-waiting'); renderWaiting(); }
+function delWaiting(i){ D.waiting.splice(i,1); persist(); renderWaiting(); }
+
+/* ═══════════ OVERWHELM RESET (guided) ═══════════ */
+let resetStep=0;
+const RESET_FLOW=[
+  {step:'Step 1 · Notice',q:'Right now, what are you feeling?',type:'feeling'},
+  {step:'Step 2 · Breathe',q:'Let\u2019s take one slow breath together.',type:'breath'},
+  {step:'Step 3 · Empty',q:'Pour everything that\u2019s in your head into here.',type:'dump'},
+  {step:'Step 4 · Choose',q:'Of all of that — what\u2019s the one next thing?',type:'pick'},
+  {step:'You\u2019ve got this',q:'',type:'done'},
+];
+function renderReset(){
+  resetStep=0;
+  document.getElementById('s-reset').innerHTML=`<div id="reset-stage"></div>`;
+  renderResetStage();
+}
+function renderResetStage(){
+  const f=RESET_FLOW[resetStep];
+  const dots=RESET_FLOW.map((_,i)=>`<div class="gdot ${i===resetStep?'on':''}"></div>`).join('');
+  let body='';
+  if(f.type==='feeling'){
+    const opts=['😰 Overwhelmed','🌀 Scattered','😶 Frozen','😢 Tearful','😡 Frustrated','🫠 Burnt out'];
+    body=`<div class="chips" style="justify-content:center">${opts.map(o=>`<button class="chip" onclick="this.classList.toggle('on')">${o}</button>`).join('')}</div>
+      <button class="btn btn-primary" style="margin-top:var(--s7)" onclick="resetNext()">That\u2019s how I feel</button>`;
+  } else if(f.type==='breath'){
+    body=`<div class="ring-wrap" id="breath-ring" style="margin:var(--s5) 0"><div style="width:140px;height:140px;border-radius:50%;background:var(--grad);box-shadow:var(--shadow-violet);animation:breathe 8s var(--ease) infinite;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:750;font-size:17px" id="breath-orb">Breathe in…</div></div>
+      <button class="btn btn-primary" onclick="resetNext()">I feel a little calmer</button>`;
+  } else if(f.type==='dump'){
+    body=`<textarea class="ta ta-lg" id="reset-dump" placeholder="Everything. No order. Just out."></textarea>
+      <button class="btn btn-primary" style="margin-top:var(--s4)" onclick="resetSaveDump()">Okay, it\u2019s out</button>`;
+  } else if(f.type==='pick'){
+    body=`<input class="input" id="reset-pick" placeholder="Just one small thing…" style="text-align:center;font-size:18px">
+      <button class="btn btn-primary" style="margin-top:var(--s6)" onclick="resetFinish()">This is my next step</button>`;
+  } else if(f.type==='done'){
+    const pick=D.today.firstStep||'';
+    body=`<div class="empty-art" style="width:96px;height:96px;font-size:44px">🌿</div>
+      ${pick?`<div class="card card-soft" style="margin-top:var(--s5)"><div class="card-title" style="justify-content:center">Your next step</div><div style="font-size:19px;font-weight:750;text-align:center">${esc(pick)}</div></div>`:''}
+      <button class="btn btn-primary" style="margin-top:var(--s6)" onclick="nav('today')">Back to today</button>
+      <button class="btn btn-ghost" onclick="renderReset()">Run it again</button>`;
+  }
+  document.getElementById('reset-stage').innerHTML=`
+    <div class="guided">
+      <div class="guided-step">${f.step}</div>
+      ${f.q?`<div class="guided-q">${f.q}</div>`:''}
+      ${body}
+      <div class="guided-dots">${dots}</div>
+    </div>`;
+  if(f.type==='breath') startBreath();
+}
+function resetNext(){ resetStep=Math.min(resetStep+1,RESET_FLOW.length-1); renderResetStage(); }
+function resetSaveDump(){ const v=document.getElementById('reset-dump').value.trim(); if(v){v.split('\n').filter(x=>x.trim()).forEach(line=>D.brain.unshift({text:line.trim(),ts:Date.now()}));persist();} resetNext(); }
+function resetFinish(){ const v=document.getElementById('reset-pick').value.trim(); if(v){D.today.firstStep=v;D.today.date=todayISO();persist();} resetNext(); }
+let breathTimer=null;
+function startBreath(){
+  const orb=document.getElementById('breath-orb'); if(!orb)return;
+  const phases=[['Breathe in…',0],['Hold',4000],['Breathe out…',8000]];
+  clearInterval(breathTimer); let t=0;
+  const tick=()=>{ const p=(t%8000); orb.textContent = p<4000?'Breathe in…':'Breathe out…'; t+=4000; };
+  tick(); breathTimer=setInterval(tick,4000);
+}
+
+/* ═══════════ DONE LIST ═══════════ */
+function renderDone(){
+  const now=new Date();
+  const todayWins=D.done.filter(x=>x.ts&&new Date(x.ts).toDateString()===now.toDateString());
+  document.getElementById('s-done').innerHTML=`
+    ${pageHead('done')}
+    <div class="hero" style="background:linear-gradient(135deg,#D9C07F,#E8D9A8);box-shadow:0 10px 30px rgba(217,192,127,.35)">
+      <div class="hero-label" style="color:#5a4a1a">Done today</div>
+      <div class="hero-value" style="color:#3d3210;font-size:46px;font-weight:850">${todayWins.length}</div>
+      <div style="color:#5a4a1a;font-weight:600;position:relative;margin-top:4px">${todayWins.length===0?'Every win counts. Even the tiny ones.':todayWins.length<3?'Look at you go.':'You\u2019ve done so much today. 🌟'}</div>
+    </div>
+    <button class="btn btn-primary" onclick="sheetDone()">+ Log a win</button>
+    ${D.done.length?`<div class="section">Recently</div>${D.done.slice(0,40).map((x,i)=>`
+      <div class="card" style="display:flex;gap:var(--s4);align-items:center;padding:var(--s5) var(--s6)">
+        <div style="font-size:22px">✨</div>
+        <div style="flex:1"><div class="row-title">${esc(x.text)}</div><div class="row-sub">${new Date(x.ts).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</div></div>
+        <button class="del" onclick="delDone(${i})">✕</button>
+      </div>`).join('')}`
+      :`<div class="note" style="text-align:center;padding:var(--s6) var(--s5)">When that voice says you haven\u2019t done anything — come back and read this list. It\u2019s proof you did.</div>`}
+  `;
+}
+function sheetDone(){ openSheet('sheet-done'); setTimeout(()=>{const e=document.getElementById('dn-text');if(e)e.focus();},300); }
+function addDone(){ const t=document.getElementById('dn-text').value.trim(); if(!t)return; D.done.unshift({text:t,ts:Date.now()}); persist(); document.getElementById('dn-text').value=''; closeSheet('sheet-done'); renderDone(); burst2(); }
+function delDone(i){ D.done.splice(i,1); persist(); renderDone(); }
+function burst2(){ toast('Logged ✨'); }
+
+/* ═══════════ ENERGY ═══════════ */
+function renderEnergy(){
+  const today=todayISO();
+  const e=D.energy[today]||{am:0,mid:0,pm:0,eve:0};
+  const slots=[{k:'am',label:'Morning'},{k:'mid',label:'Midday'},{k:'pm',label:'Afternoon'},{k:'eve',label:'Evening'}];
+  /* compute averages across history for the insight */
+  const hist=Object.values(D.energy);
+  const avg=k=>{const v=hist.map(d=>d[k]).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length):0;};
+  const peaks=[{k:'am',l:'mornings',v:avg('am')},{k:'mid',l:'middays',v:avg('mid')},{k:'pm',l:'afternoons',v:avg('pm')},{k:'eve',l:'evenings',v:avg('eve')}].sort((a,b)=>b.v-a.v);
+  const topPeak=peaks[0].v>0?peaks[0].l:null;
+  document.getElementById('s-energy').innerHTML=`
+    ${pageHead('energy')}
+    ${topPeak?`<div class="card card-lg" style="text-align:center">
+      <div class="card-title" style="justify-content:center">Your pattern so far</div>
+      <div style="font-size:20px;font-weight:750;line-height:1.4">You focus best in the<br><span style="color:var(--violet)">${topPeak}</span> 🔋</div>
+      <div class="note" style="margin-top:8px">Try scheduling your hardest task then.</div>
+    </div>`:''}
+    <div class="card card-lg">
+      <div class="card-title">How\u2019s your energy right now?</div>
+      ${slots.map(s=>`
+        <div style="margin-bottom:var(--s5)">
+          <div class="row-sub" style="margin-bottom:8px;font-weight:700;color:var(--ink2)">${s.label}</div>
+          <div class="scale">${[1,2,3,4,5].map(n=>`<button class="scale-opt ${e[s.k]===n?'on':''}" style="font-size:15px;font-weight:800;color:${e[s.k]===n?'var(--violet-deep)':'var(--ink3)'}" onclick="setEnergy('${s.k}',${n})">${n}</button>`).join('')}</div>
+        </div>`).join('')}
+      <div class="note" style="text-align:center">1 = running on empty · 5 = sharp and focused</div>
+    </div>
+  `;
+}
+function setEnergy(k,n){ const today=todayISO(); if(!D.energy[today])D.energy[today]={am:0,mid:0,pm:0,eve:0}; D.energy[today][k]=n; persist(); renderEnergy(); }
+
+/* ═══════════ IMPULSE PAUSE ═══════════ */
+function renderImpulse(){
+  document.getElementById('s-impulse').innerHTML=`
+    ${pageHead('impulse')}
+    <div class="card card-lg" style="text-align:center">
+      <div class="empty-art">🛑</div>
+      <div class="empty-t">Caught an impulse?</div>
+      <div class="empty-s" style="margin-bottom:var(--s6)">Before you buy it, send it, or commit to it — park it here. Give it 24 hours.</div>
+      <button class="btn btn-primary" onclick="sheetImpulse()">Pause an impulse</button>
+    </div>
+    ${D.impulse.length?`<div class="section">On pause</div>${D.impulse.map((x,i)=>{
+      const hrs=Math.floor((Date.now()-x.ts)/3600000); const ready=hrs>=24;
+      return `<div class="card" style="display:flex;gap:var(--s4);align-items:center">
+        <div style="flex:1"><div class="row-title">${esc(x.what)}</div>
+        <div class="row-sub">${x.emotion?esc(x.emotion)+' · ':''}${ready?'<span style="color:var(--calm);font-weight:700">24h passed — still want it?</span>':hrs+'h ago · wait '+(24-hrs)+'h more'}</div></div>
+        <button class="del" onclick="delImpulse(${i})">✕</button></div>`;}).join('')}`:''}
+  `;
+}
+function sheetImpulse(){ openSheet('sheet-impulse'); }
+function addImpulse(){ const what=document.getElementById('im-what').value.trim(); if(!what)return; D.impulse.unshift({what,emotion:document.getElementById('im-emotion').value,ts:Date.now()}); persist(); document.getElementById('im-what').value=''; closeSheet('sheet-impulse'); renderImpulse(); }
+function delImpulse(i){ D.impulse.splice(i,1); persist(); renderImpulse(); }
+
+/* ═══════════ HABIT ANCHOR ═══════════ */
+function renderHabit(){
+  const todayIdx=(new Date().getDay()+6)%7;
+  const active=D.habits.filter(h=>h.name);
+  document.getElementById('s-habit').innerHTML=`
+    ${pageHead('habit')}
+    <div class="note" style="text-align:center;padding:0 var(--s4);margin-bottom:var(--s5)">Just three habits. Each one stacked onto something you already do. Tiny beats ambitious.</div>
+    ${D.habits.map((h,hi)=>`
+      <div class="card">
+        ${h.name?`
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+            <div style="flex:1"><div class="row-title" style="font-size:18px">${esc(h.name)}</div>
+            ${h.anchor?`<div class="row-sub" style="margin-top:4px">after I ${esc(h.anchor)}</div>`:''}</div>
+            <button class="del" onclick="clearHabit(${hi})">✕</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:6px;margin-top:var(--s5)">
+            ${WK.map((d,di)=>`<button onclick="toggleHabit(${hi},${di})" style="flex:1;aspect-ratio:1;border-radius:13px;border:none;cursor:pointer;background:${h.days[di]?'var(--violet)':'var(--card2)'};color:${h.days[di]?'#fff':'var(--ink4)'};font-size:12px;font-weight:800;transition:all .3s var(--spring);${di===todayIdx?'box-shadow:0 0 0 2px var(--violet-soft)':''}">${DN[di]}</button>`).join('')}
+          </div>
+          <div class="row-sub" style="text-align:center;margin-top:var(--s4)">${h.days.filter(Boolean).length} of 7 this week</div>
+        `:`
+          <button class="btn btn-soft" onclick="sheetHabit(${hi})">+ Set habit ${hi+1}</button>
+        `}
+      </div>`).join('')}
+  `;
+}
+function sheetHabit(hi){ document.getElementById('hb-idx').value=hi; document.getElementById('hb-name').value=''; document.getElementById('hb-anchor').value=''; openSheet('sheet-habit'); }
+function saveHabit(){ const hi=Number(document.getElementById('hb-idx').value); D.habits[hi].name=document.getElementById('hb-name').value.trim(); D.habits[hi].anchor=document.getElementById('hb-anchor').value.trim(); persist(); closeSheet('sheet-habit'); renderHabit(); }
+function toggleHabit(hi,di){ D.habits[hi].days[di]=!D.habits[hi].days[di]; persist(); renderHabit(); }
+function clearHabit(hi){ D.habits[hi]={name:'',anchor:'',days:[false,false,false,false,false,false,false]}; persist(); renderHabit(); }
+
+/* ═══════════ CHECK-IN ═══════════ */
+function renderEmotion(){
+  const today=todayISO();
+  const todayLog=D.emotion.find(m=>m.date===today);
+  const moods=['😞','😕','😐','🙂','😄'];
+  document.getElementById('s-emotion').innerHTML=`
+    ${pageHead('emotion')}
+    <div class="card card-lg">
+      <div class="card-title">How are you, really?</div>
+      <div class="scale">${moods.map((e,i)=>`<button class="scale-opt ${todayLog&&todayLog.feeling===i+1?'on':''}" onclick="setEmotion(${i+1})">${e}</button>`).join('')}</div>
+      <div class="field" style="margin-top:var(--s6)"><label>Anything you want to name?</label>
+      <textarea class="ta" id="emo-note" placeholder="Optional. Sometimes naming it is enough." onchange="setEmotionNote(this.value)">${todayLog?esc(todayLog.note||''):''}</textarea></div>
+    </div>
+    ${D.emotion.length>1?`<div class="card"><div class="card-title">Recent check-ins</div>${D.emotion.slice(0,10).map(m=>`<div class="kv"><span class="kv-k">${new Date(m.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}</span><span style="font-size:22px">${moods[m.feeling-1]||'·'}</span></div>`).join('')}</div>`:''}
+  `;
+}
+function getEmoToday(){ const today=todayISO(); let m=D.emotion.find(x=>x.date===today); if(!m){m={date:today,feeling:0,note:''};D.emotion.unshift(m);} return m; }
+function setEmotion(v){ getEmoToday().feeling=v; persist(); renderEmotion(); }
+function setEmotionNote(v){ getEmoToday().note=v; persist(); }
+
+/* ═══════════ PROJECTS ═══════════ */
+function renderProjects(){
+  const statusColor={'Active':'var(--calm)','Waiting':'var(--gold)','Someday':'var(--ink3)','Done':'var(--violet)'};
+  document.getElementById('s-projects').innerHTML=`
+    ${pageHead('projects')}
+    ${D.projects.length?D.projects.map((p,i)=>`
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)">
+          <div style="flex:1"><div class="row-title" style="font-size:18px">${esc(p.name)}</div>
+          ${p.next?`<div class="row-sub" style="margin-top:4px">next: ${esc(p.next)}</div>`:''}</div>
+          <span class="pill-tag" style="background:var(--card2);color:${statusColor[p.status]||'var(--ink3)'}">${esc(p.status)}</span>
+        </div>
+        <button class="del" onclick="delProject(${i})" style="margin-top:var(--s2);margin-left:auto;display:block">✕</button>
+      </div>`).join('')
+      :empty('🗂️','Every project, visible','Out of sight is out of mind. Keep all your projects here so none get forgotten.')}
+  `;
+}
+function sheetProject(){ openSheet('sheet-project'); }
+function addProject(){ const name=document.getElementById('pj-name').value.trim(); if(!name)return; D.projects.push({name,status:document.getElementById('pj-status').value,next:document.getElementById('pj-next').value.trim()}); persist(); document.getElementById('pj-name').value='';document.getElementById('pj-next').value=''; closeSheet('sheet-project'); renderProjects(); }
+function delProject(i){ D.projects.splice(i,1); persist(); renderProjects(); }
+
+/* ═══════════ PATTERNS ═══════════ */
+function renderPatterns(){
+  /* derive a gentle weekly snapshot from existing data */
+  const now=new Date();
+  const wins=D.done.filter(x=>x.ts&&(now-x.ts)/864e5<7).length;
+  const captured=D.brain.length;
+  const habitDays=D.habits.reduce((s,h)=>s+h.days.filter(Boolean).length,0);
+  const energyDays=Object.keys(D.energy).length;
+  document.getElementById('s-patterns').innerHTML=`
+    ${pageHead('patterns')}
+    <div class="mini-grid">
+      <div class="tile"><div class="tile-ic" style="background:var(--gold-soft)">✨</div><div class="tile-val">${wins}</div><div class="tile-lbl">Wins this week</div></div>
+      <div class="tile"><div class="tile-ic" style="background:var(--violet-soft)">⚓</div><div class="tile-val">${habitDays}</div><div class="tile-lbl">Habit check-ins</div></div>
+      <div class="tile"><div class="tile-ic" style="background:var(--sky-soft)">🧠</div><div class="tile-val">${captured}</div><div class="tile-lbl">Thoughts captured</div></div>
+      <div class="tile"><div class="tile-ic" style="background:var(--calm-soft)">🔋</div><div class="tile-val">${energyDays}</div><div class="tile-lbl">Days tracked</div></div>
+    </div>
+    <div class="card card-lg" style="text-align:center">
+      <div class="empty-art">📈</div>
+      <div class="empty-t">Your rhythm builds over time</div>
+      <div class="empty-s">The more you use the app, the clearer your patterns become. Keep checking in — there\u2019s no streak to break, just gentle insight.</div>
+    </div>
+  `;
+}
+
+/* ═══════════ SETTINGS ═══════════ */
+function renderSettings(){
+  document.getElementById('s-settings').innerHTML=`
+    <div class="h-page"><h1>Settings</h1><p>Make it yours</p></div>
+    <div class="card">
+      <div class="field" style="margin:0"><label>What should we call you?</label>
+      <input class="input" value="${esc(D.name)}" placeholder="Your name" onchange="D.name=this.value;persist();renderToday()"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Your data</div>
+      <p class="note" style="margin-bottom:var(--s5)">Everything lives privately on this device. Nothing is uploaded, tracked, or shared. Ever.</p>
+      <button class="btn btn-soft" style="margin-bottom:var(--s3)" onclick="exportData()">Export a backup</button>
+      <button class="btn btn-soft" onclick="document.getElementById('imp').click()">Restore from backup</button>
+      <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(event)">
+    </div>
+    <div class="card">
+      <div class="card-title">Start fresh</div>
+      <button class="btn btn-ghost" style="color:var(--rose)" onclick="resetData()">Clear everything</button>
+    </div>
+    <div class="note" style="text-align:center;margin-top:var(--s5);line-height:1.7">Wired Differently<br>Executive Function Planner<br><span style="color:var(--ink4)">made with care, for brains that work a little differently 💜</span></div>
+  `;
+}
+function exportData(){ const b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'}); const u=URL.createObjectURL(b); const a=document.createElement('a'); a.href=u; a.download='wired-differently-backup.json'; a.click(); URL.revokeObjectURL(u); }
+function importData(e){ const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{try{D=deepMerge(seed(),JSON.parse(r.result));persist();applyTheme(D.theme);renderAll();nav('today');toast('Restored');}catch(err){toast('Could not read file');}}; r.readAsText(f); }
+function resetData(){ if(confirm('This clears everything on this device. Continue?')){ D=seed(); persist(); applyTheme('light'); renderAll(); nav('today'); } }
+
+/* ═══════════ MORE ═══════════ */
+function renderMore(){
+  const groups={focus:'Focus & plan',family:'Family tools',care:'When you need care',track:'Track & notice',sys:''};
+  let html=`<div class="h-page"><h1>Everything</h1><p>Fifteen calm tools, here when you need them</p></div>`;
+  Object.keys(groups).forEach(g=>{
+    const items=TABS.filter(t=>t.grp===g);
+    if(!items.length)return;
+    if(groups[g])html+=`<div class="section">${groups[g]}</div>`;
+    items.forEach(t=>{ html+=`
+      <div class="card" style="display:flex;align-items:center;gap:var(--s4);cursor:pointer;padding:var(--s5) var(--s6)" onclick="nav('${t.id}')">
+        <div style="width:48px;height:48px;border-radius:15px;background:var(--grad-calm);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">${t.emoji}</div>
+        <div style="flex:1"><div style="font-size:16.5px;font-weight:750;letter-spacing:-.3px">${t.name}</div><div class="row-sub">${t.sub}</div></div>
+        <div style="color:var(--ink4);font-size:20px">›</div>
+      </div>`; });
+  });
+  document.getElementById('s-more').innerHTML=html;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PARENTS EDITION — extends the Core (same design system)
+═══════════════════════════════════════════════════════════ */
+const KID_COLORS=['var(--violet)','var(--calm)','var(--warm)','var(--rose)','var(--sky)','var(--gold)'];
+const KID_SOFT=['var(--violet-soft)','var(--calm-soft)','var(--warm-soft)','var(--rose-soft)','var(--sky-soft)','var(--gold-soft)'];
+function kidById(id){ return D.kids.find(k=>k.id===id); }
+function kidColor(id){ const i=D.kids.findIndex(k=>k.id===id); return i>=0?KID_COLORS[i%6]:'var(--ink3)'; }
+function kidSoft(id){ const i=D.kids.findIndex(k=>k.id===id); return i>=0?KID_SOFT[i%6]:'var(--card2)'; }
+function uidp(){ return 'k'+Math.random().toString(36).slice(2,8); }
+
+/* ═══════════ FAMILY DASHBOARD ═══════════ */
+function renderFamDash(){
+  const today=todayISO();
+  const upcoming=D.events.slice().filter(e=>e.date>=today).sort((a,b)=>(a.date+' '+(a.time||'')).localeCompare(b.date+' '+(b.time||''))).slice(0,4);
+  const kidTodos=D.kidtasks.filter(t=>!t.done).length;
+  const nextAppt=D.appts.slice().filter(a=>a.date>=today).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  const dctry=new Date();
+  const careToday=D.selfcare.done[today];
+  document.getElementById('s-famdash').innerHTML=`
+    ${pageHead('famdash')}
+    ${D.kids.length?`<div class="card" style="display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap">
+      ${D.kids.map((k,i)=>`<div style="display:flex;align-items:center;gap:7px;background:${KID_SOFT[i%6]};padding:7px 13px;border-radius:var(--r-pill)"><div style="width:9px;height:9px;border-radius:50%;background:${KID_COLORS[i%6]}"></div><span style="font-size:14px;font-weight:700">${esc(k.name)}</span></div>`).join('')}
+    </div>`:''}
+
+    <div class="hero">
+      <div class="hero-label">${dctry.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</div>
+      ${upcoming.length?`<div class="hero-value" style="font-size:20px">Next up: ${esc(upcoming[0].title)}</div>
+        <div style="position:relative;margin-top:6px;font-size:14px;opacity:.9;font-weight:600">${upcoming[0].date===today?'Today':new Date(upcoming[0].date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}${upcoming[0].time?' · '+esc(upcoming[0].time):''}${upcoming[0].who?' · '+esc(upcoming[0].who):''}</div>`
+        :`<div class="hero-empty">No events scheduled — a rare calm day 🌿</div>`}
+      <div class="hero-cta"><button class="btn btn-on-hero" onclick="nav('calendar')">Open calendar</button></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile" onclick="nav('kids')"><div class="tile-ic" style="background:var(--gold-soft)">🎒</div><div class="tile-val">${kidTodos}</div><div class="tile-lbl">Kid to-dos</div></div>
+      <div class="tile" onclick="nav('health')"><div class="tile-ic" style="background:var(--calm-soft)">🩺</div><div class="tile-val" style="font-size:${nextAppt?'17px':'30px'}">${nextAppt?new Date(nextAppt.date).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'—'}</div><div class="tile-lbl">${nextAppt?'Next appt':'No appts'}</div></div>
+      <div class="tile" onclick="nav('mealshop')"><div class="tile-ic" style="background:var(--warm-soft)">🥣</div><div class="tile-val">${D.shopping.filter(s=>!s.got).length}</div><div class="tile-lbl">To buy</div></div>
+      <div class="tile" onclick="nav('selfcare')"><div class="tile-ic" style="background:var(--rose-soft)">❤️</div><div class="tile-val" style="font-size:22px">${careToday?'✓':'You'}</div><div class="tile-lbl">${careToday?'Self-care done':'Self-care'}</div></div>
+    </div>
+
+    ${upcoming.length>1?`<div class="card"><div class="card-title">📅 Coming up</div>${upcoming.slice(1).map(e=>`
+      <div class="row"><div class="row-main"><div class="row-title" style="font-size:15px">${esc(e.title)}</div>
+      <div class="row-sub">${new Date(e.date).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})}${e.who?' · '+esc(e.who):''}</div></div></div>`).join('')}</div>`:''}
+
+    <button class="btn btn-soft" onclick="nav('selfcare')">❤️ Don\u2019t forget yourself today</button>
+  `;
+}
+
+/* ═══════════ FAMILY CALENDAR ═══════════ */
+function renderCalendar(){
+  const today=todayISO();
+  const events=D.events.slice().sort((a,b)=>(a.date+' '+(a.time||'')).localeCompare(b.date+' '+(b.time||'')));
+  const upcoming=events.filter(e=>e.date>=today);
+  const past=events.filter(e=>e.date<today);
+  document.getElementById('s-calendar').innerHTML=`
+    ${pageHead('calendar')}
+    ${upcoming.length?upcoming.map(e=>{const idx=D.events.indexOf(e);const isToday=e.date===today;return `
+      <div class="card" style="display:flex;gap:var(--s4);align-items:center">
+        <div style="width:56px;flex-shrink:0;text-align:center">
+          <div style="font-size:11px;font-weight:800;color:var(--violet);text-transform:uppercase">${new Date(e.date).toLocaleDateString(undefined,{month:'short'})}</div>
+          <div style="font-size:24px;font-weight:850;letter-spacing:-1px;line-height:1">${new Date(e.date).getDate()}</div>
+        </div>
+        <div class="row-main" style="border-left:1px solid var(--hair);padding-left:var(--s4)">
+          <div class="row-title" style="font-size:15px">${esc(e.title)}</div>
+          <div class="row-sub">${isToday?'<span style="color:var(--warm);font-weight:700">Today</span> · ':''}${new Date(e.date).toLocaleDateString(undefined,{weekday:'short'})}${e.time?' · '+esc(e.time):''}${e.who?' · '+esc(e.who):''}</div>
+        </div>
+        <button class="del" onclick="delEvent(${idx})">✕</button>
+      </div>`;}).join('')
+      :empty('📅','A clear calendar','Add family events, school dates, clubs and appointments. See everyone\u2019s week in one calm place.')}
+    ${past.length?`<div class="section">Past</div>${past.slice(-5).reverse().map(e=>{const idx=D.events.indexOf(e);return `
+      <div class="card" style="opacity:.6;display:flex;gap:var(--s4);align-items:center;padding:var(--s4) var(--s6)">
+        <div class="row-main"><div class="row-title" style="font-size:14px">${esc(e.title)}</div><div class="row-sub">${new Date(e.date).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</div></div>
+        <button class="del" onclick="delEvent(${idx})">✕</button>
+      </div>`;}).join('')}`:''}
+  `;
+}
+function sheetEvent(){ buildKidOptions('ev-who'); document.getElementById('ev-date').value=todayISO(); openSheet('sheet-event'); }
+function addEvent(){ const title=document.getElementById('ev-title').value.trim(); const date=document.getElementById('ev-date').value; if(!title||!date)return;
+  D.events.push({title,date,time:document.getElementById('ev-time').value.trim(),who:document.getElementById('ev-who').value});
+  persist(); document.getElementById('ev-title').value='';document.getElementById('ev-time').value=''; closeSheet('sheet-event'); renderCalendar(); renderFamDash(); }
+function delEvent(i){ D.events.splice(i,1); persist(); renderCalendar(); renderFamDash(); }
+
+/* helper: fill a <select> with family members */
+function buildKidOptions(selId){ const sel=document.getElementById(selId); if(!sel)return;
+  let opts='<option value="">Whole family</option>'+D.kids.map(k=>`<option value="${esc(k.name)}">${esc(k.name)}</option>`).join('')+'<option value="Me">Me</option>';
+  sel.innerHTML=opts; }
+
+/* ═══════════ KIDS PLANNER ═══════════ */
+function renderKids(){
+  document.getElementById('s-kids').innerHTML=`
+    ${pageHead('kids')}
+    ${D.kids.length===0?`
+      <div class="card card-lg" style="text-align:center">
+        <div class="empty-art">🎒</div>
+        <div class="empty-t">Add your children</div>
+        <div class="empty-s" style="margin-bottom:var(--s6)">Create a profile for each child to track their school, clubs, and to-dos — each in their own colour.</div>
+        <button class="btn btn-primary" onclick="sheetKid()">Add a child</button>
+      </div>`:`
+      ${D.kids.map((k,i)=>{const tasks=D.kidtasks.filter(t=>t.kidId===k.id);const todo=tasks.filter(t=>!t.done);return `
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:11px;margin-bottom:${tasks.length?'var(--s4)':'0'}">
+            <div style="width:42px;height:42px;border-radius:13px;background:${KID_SOFT[i%6]};display:flex;align-items:center;justify-content:center;font-size:20px">🧒</div>
+            <div style="flex:1"><div class="row-title" style="font-size:18px">${esc(k.name)}</div><div class="row-sub" style="margin:0">${todo.length} to do</div></div>
+            <button class="btn-sm btn-soft" style="width:auto" onclick="sheetKidTaskFor('${k.id}')">+ Task</button>
+            <button class="del" onclick="delKid('${k.id}')">✕</button>
+          </div>
+          ${tasks.map(t=>{const idx=D.kidtasks.indexOf(t);return `
+            <div class="row"><button class="check ${t.done?'on':''}" style="${t.done?'background:'+KID_COLORS[i%6]+';border-color:'+KID_COLORS[i%6]:''}" onclick="toggleKidTask(${idx})">${check()}</button>
+            <div class="row-main"><div class="row-title" style="font-size:15px;${t.done?'color:var(--ink3);text-decoration:line-through':''}">${esc(t.text)}</div>
+            ${t.kind?`<div class="row-sub">${esc(t.kind)}</div>`:''}</div>
+            <button class="del" onclick="delKidTask(${idx})">✕</button></div>`;}).join('')}
+        </div>`;}).join('')}
+      <button class="btn btn-soft" onclick="sheetKid()">+ Add another child</button>
+    `}
+  `;
+}
+function sheetKid(){ openSheet('sheet-kid'); }
+function addKid(){ const name=document.getElementById('kd-name').value.trim(); if(!name)return;
+  D.kids.push({id:uidp(),name}); persist(); document.getElementById('kd-name').value=''; closeSheet('sheet-kid'); renderKids(); renderFamDash(); }
+function delKid(id){ if(!confirm('Remove this child and their tasks?'))return; D.kids=D.kids.filter(k=>k.id!==id); D.kidtasks=D.kidtasks.filter(t=>t.kidId!==id); persist(); renderKids(); renderFamDash(); }
+let kidTaskTarget=null;
+function sheetKidTask(){ if(D.kids.length===0){renderKids();return;} kidTaskTarget=null; buildKidTaskSelect(); openSheet('sheet-kidtask'); }
+function sheetKidTaskFor(id){ kidTaskTarget=id; buildKidTaskSelect(id); openSheet('sheet-kidtask'); }
+function buildKidTaskSelect(preselect){ const sel=document.getElementById('kt-kid'); if(!sel)return; sel.innerHTML=D.kids.map(k=>`<option value="${k.id}" ${k.id===preselect?'selected':''}>${esc(k.name)}</option>`).join(''); }
+function addKidTask(){ const kidId=document.getElementById('kt-kid').value; const text=document.getElementById('kt-text').value.trim(); if(!text)return;
+  D.kidtasks.push({kidId,text,kind:document.getElementById('kt-kind').value,done:false});
+  persist(); document.getElementById('kt-text').value=''; closeSheet('sheet-kidtask'); renderKids(); renderFamDash(); }
+function toggleKidTask(i){ D.kidtasks[i].done=!D.kidtasks[i].done; persist(); renderKids(); renderFamDash(); }
+function delKidTask(i){ D.kidtasks.splice(i,1); persist(); renderKids(); renderFamDash(); }
+
+/* ═══════════ MEALS & SHOPPING ═══════════ */
+function renderMealShop(){
+  const toBuy=D.shopping.filter(s=>!s.got).length;
+  document.getElementById('s-mealshop').innerHTML=`
+    ${pageHead('mealshop')}
+    <div class="seg" id="ms-seg">
+      <button class="seg-btn on" onclick="msTab('meals',this)">🍽️ This week</button>
+      <button class="seg-btn" onclick="msTab('shop',this)">🛒 Shopping${toBuy?' ('+toBuy+')':''}</button>
+    </div>
+    <div id="ms-body"></div>
+  `;
+  msRender('meals');
+}
+let msCurrent='meals';
+function msTab(t,btn){ msCurrent=t; document.querySelectorAll('#ms-seg .seg-btn').forEach(b=>b.classList.remove('on')); if(btn)btn.classList.add('on'); msRender(t); }
+function msRender(t){
+  const body=document.getElementById('ms-body'); if(!body)return;
+  if(t==='meals'){
+    body.innerHTML=`
+      ${D.mealplan.days.map((d,i)=>`
+        <div class="card" style="display:flex;align-items:center;gap:var(--s4);padding:var(--s4) var(--s6)">
+          <div style="width:46px;font-size:13px;font-weight:800;color:var(--violet)">${d.d}</div>
+          <input class="input" style="background:transparent;padding:10px 0" placeholder="What\u2019s for dinner?" value="${esc(d.meal)}" onchange="setMeal(${i},this.value)">
+        </div>`).join('')}
+      <div class="note" style="text-align:center;padding:0 var(--s4)">Decide dinners once, at a calm moment. No more 5pm “what do we eat” panic.</div>
+    `;
+  } else {
+    body.innerHTML=`
+      <div class="card"><div class="field" style="margin:0"><input class="input" id="shop-new" placeholder="+ Add to shopping list…" onkeydown="if(event.key==='Enter')quickShop()"></div></div>
+      ${D.shopping.length?`<div class="card">${D.shopping.map((s,i)=>`
+        <div class="row"><button class="check ${s.got?'on':''}" onclick="toggleShop(${i})">${check()}</button>
+        <div class="row-main"><div class="row-title" style="font-size:15px;${s.got?'color:var(--ink3);text-decoration:line-through':''}">${esc(s.item)}</div></div>
+        <button class="del" onclick="delShop(${i})">✕</button></div>`).join('')}
+        ${D.shopping.some(s=>s.got)?`<button class="btn btn-ghost" style="margin-top:var(--s3)" onclick="clearGotShop()">Clear ticked items</button>`:''}
+        </div>`:empty('🛒','List is empty','Add items as you run low. Tick them off at the shop.')}
+    `;
+  }
+}
+function setMeal(i,v){ D.mealplan.days[i].meal=v; persist(); }
+function quickShop(){ const el=document.getElementById('shop-new'); const v=el.value.trim(); if(!v)return; D.shopping.push({item:v,got:false}); persist(); msRender('shop'); renderFamDash(); }
+function toggleShop(i){ D.shopping[i].got=!D.shopping[i].got; persist(); msRender('shop'); renderFamDash(); }
+function delShop(i){ D.shopping.splice(i,1); persist(); msRender('shop'); renderFamDash(); }
+function clearGotShop(){ D.shopping=D.shopping.filter(s=>!s.got); persist(); msRender('shop'); renderFamDash(); }
+
+/* ═══════════ HEALTH & APPOINTMENTS ═══════════ */
+function renderHealth(){
+  const today=todayISO();
+  const appts=D.appts.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const upcoming=appts.filter(a=>a.date>=today);
+  document.getElementById('s-health').innerHTML=`
+    ${pageHead('health')}
+    <div class="seg" id="h-seg">
+      <button class="seg-btn on" onclick="hTab('appts',this)">🗓️ Appointments</button>
+      <button class="seg-btn" onclick="hTab('meds',this)">💊 Medications</button>
+    </div>
+    <div id="h-body"></div>
+  `;
+  hRender('appts');
+}
+let hCurrent='appts';
+function hTab(t,btn){ hCurrent=t; document.querySelectorAll('#h-seg .seg-btn').forEach(b=>b.classList.remove('on')); if(btn)btn.classList.add('on'); hRender(t); }
+function hRender(t){
+  const body=document.getElementById('h-body'); if(!body)return;
+  const today=todayISO();
+  if(t==='appts'){
+    const appts=D.appts.slice().sort((a,b)=>a.date.localeCompare(b.date));
+    const upcoming=appts.filter(a=>a.date>=today);
+    body.innerHTML=`
+      <button class="btn btn-primary" onclick="sheetAppt()">+ Add appointment</button>
+      ${upcoming.length?upcoming.map(a=>{const idx=D.appts.indexOf(a);return `
+        <div class="card" style="display:flex;gap:var(--s4);align-items:center">
+          <div style="width:54px;height:54px;border-radius:16px;background:var(--calm-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0">
+            <div style="font-size:18px;font-weight:850;color:var(--calm);line-height:1">${new Date(a.date).getDate()}</div>
+            <div style="font-size:10px;font-weight:700;color:var(--calm)">${new Date(a.date).toLocaleDateString(undefined,{month:'short'})}</div>
+          </div>
+          <div class="row-main"><div class="row-title" style="font-size:15px">${esc(a.what)}</div><div class="row-sub">${esc(a.who||'')}${a.place?' · '+esc(a.place):''}</div></div>
+          <button class="del" onclick="delAppt(${idx})">✕</button>
+        </div>`;}).join('')
+        :empty('🩺','No appointments','Add doctor, dentist and check-up dates for everyone, so nothing slips.')}
+    `;
+  } else {
+    body.innerHTML=`
+      <button class="btn btn-primary" onclick="sheetMed()">+ Add medication</button>
+      ${D.meds.length?D.meds.map((m,i)=>`
+        <div class="card" style="display:flex;gap:var(--s4);align-items:center">
+          <div style="width:44px;height:44px;border-radius:13px;background:var(--rose-soft);display:flex;align-items:center;justify-content:center;font-size:20px">💊</div>
+          <div class="row-main"><div class="row-title" style="font-size:15px">${esc(m.name)}</div><div class="row-sub">${esc(m.who||'')}${m.schedule?' · '+esc(m.schedule):''}</div></div>
+          <button class="del" onclick="delMed(${i})">✕</button>
+        </div>`).join('')
+        :empty('💊','No medications tracked','Keep a simple list of who takes what, and when. One less thing to hold in your head.')}
+    `;
+  }
+}
+function sheetAppt(){ buildKidOptions('ap-who'); document.getElementById('ap-date').value=todayISO(); openSheet('sheet-appt'); }
+function addAppt(){ const what=document.getElementById('ap-what').value.trim(); const date=document.getElementById('ap-date').value; if(!what||!date)return;
+  D.appts.push({what,date,who:document.getElementById('ap-who').value,place:document.getElementById('ap-place').value.trim()});
+  persist(); document.getElementById('ap-what').value='';document.getElementById('ap-place').value=''; closeSheet('sheet-appt'); hRender('appts'); renderFamDash(); }
+function delAppt(i){ D.appts.splice(i,1); persist(); hRender('appts'); renderFamDash(); }
+function sheetMed(){ buildKidOptions('md-who'); openSheet('sheet-med'); }
+function addMed(){ const name=document.getElementById('md-name').value.trim(); if(!name)return;
+  D.meds.push({name,who:document.getElementById('md-who').value,schedule:document.getElementById('md-schedule').value.trim()});
+  persist(); document.getElementById('md-name').value='';document.getElementById('md-schedule').value=''; closeSheet('sheet-med'); hRender('meds'); }
+function delMed(i){ D.meds.splice(i,1); persist(); hRender('meds'); }
+
+/* ═══════════ SELF-CARE FOR PARENTS ═══════════ */
+function renderSelfCare(){
+  const today=todayISO();
+  const doneToday=D.selfcare.done[today];
+  document.getElementById('s-selfcare').innerHTML=`
+    ${pageHead('selfcare')}
+    <div class="card" style="background:var(--grad);color:#fff;box-shadow:var(--shadow-violet);text-align:center">
+      <div style="font-size:17px;font-weight:750;line-height:1.5">You pour so much into everyone else. You can\u2019t pour from an empty cup — this page is just for you. 💛</div>
+    </div>
+    <div class="card card-lg" style="text-align:center">
+      ${doneToday?`
+        <div class="empty-art" style="background:var(--calm-soft)">🌿</div>
+        <div class="empty-t">You did something for you today</div>
+        <div class="empty-s">“${esc(doneToday)}” — that counts. Come back tomorrow.</div>
+        <button class="btn btn-soft" style="margin-top:var(--s5)" onclick="newCareIdea()">Do another</button>
+      `:`
+        <div class="row-sub" style="margin-bottom:var(--s4);font-weight:700">One small thing, just for you:</div>
+        <div style="font-size:22px;font-weight:800;letter-spacing:-.4px;line-height:1.3;margin-bottom:var(--s6)" id="care-idea">${esc(careRandom())}</div>
+        <button class="btn btn-primary" onclick="doneCare()">I did this ✓</button>
+        <button class="btn btn-ghost" onclick="newCareIdea()">Show me another</button>
+      `}
+    </div>
+    <div class="card">
+      <div class="card-title">This week\u2019s self-care</div>
+      ${weekCareStrip()}
+    </div>
+    <div class="note" style="text-align:center;padding:0 var(--s4)">Looking after yourself isn\u2019t selfish. It\u2019s how you keep showing up for them.</div>
+  `;
+}
+let _careIdea=null;
+function careRandom(){ const ideas=D.selfcare.ideas; _careIdea=ideas[Math.floor(Math.random()*ideas.length)]; return _careIdea; }
+function newCareIdea(){ const today=todayISO(); if(D.selfcare.done[today]){ delete D.selfcare.done[today]; } const el=document.getElementById('care-idea'); const idea=careRandom(); if(el){el.textContent=idea;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');} else { renderSelfCare(); } }
+function doneCare(){ const today=todayISO(); D.selfcare.done[today]=_careIdea||document.getElementById('care-idea').textContent; persist(); renderSelfCare(); renderFamDash(); toast('That counts 💛'); }
+function weekCareStrip(){
+  const out=[]; const now=new Date();
+  for(let i=6;i>=0;i--){ const d=new Date(now); d.setDate(now.getDate()-i);
+    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const done=!!D.selfcare.done[key];
+    out.push(`<div style="flex:1;text-align:center"><div style="width:36px;height:36px;margin:0 auto;border-radius:11px;background:${done?'var(--violet)':'var(--card2)'};color:${done?'#fff':'var(--ink4)'};display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">${done?'♥':''}</div><div class="row-sub" style="margin-top:5px;font-size:10px">${['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()]}</div></div>`);
+  }
+  return `<div style="display:flex;gap:6px">${out.join('')}</div>`;
+}
+
+/* ═══════════ BOOT (runs last) ═══════════ */
+(function(){
+  const loaded=Store.load();
+  if(loaded&&loaded.habits)D=deepMerge(seed(),loaded);
+  applyTheme(D.theme||'light');
+  renderAll();
+  nav('today');
+})();
+</script>
+
+<!-- ════ SHEETS ════ -->
+<div class="sheet-ov" id="sheet-onething"><div class="sheet"><div class="grip"></div><div class="sheet-title">My one thing</div>
+  <div class="field"><label>What\u2019s the single most important thing today?</label><input class="input" id="ot-thing" placeholder="Just one thing…"></div>
+  <div class="field"><label>The very first tiny step (2 min)</label><input class="input" id="ot-step" placeholder="e.g. open the document"></div>
+  <button class="btn btn-primary" onclick="saveOneThing()">Set it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-onething')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-focus"><div class="sheet"><div class="grip"></div><div class="sheet-title">Choose my focus</div>
+  <div class="field"><label>The one task</label><input class="input" id="fc-task" placeholder="What deserves your attention?"></div>
+  <div class="field"><label>Why it matters (optional)</label><input class="input" id="fc-why" placeholder="A gentle reason to begin"></div>
+  <button class="btn btn-primary" onclick="saveFocus()">Start focusing</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-focus')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-time"><div class="sheet"><div class="grip"></div><div class="sheet-title">Time check</div>
+  <div class="field"><label>The task</label><input class="input" id="tm-task" placeholder="e.g. reply to emails"></div>
+  <div class="field-2"><div class="field"><label>I guess (min)</label><input class="input" type="number" id="tm-est" placeholder="20"></div>
+  <div class="field"><label>Actually took</label><input class="input" type="number" id="tm-act" placeholder="45"></div></div>
+  <button class="btn btn-primary" onclick="addTime()">Log it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-time')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-waiting"><div class="sheet"><div class="grip"></div><div class="sheet-title">Waiting on…</div>
+  <div class="field"><label>What are you waiting for?</label><input class="input" id="wt-what" placeholder="e.g. reply about the invoice"></div>
+  <div class="field"><label>From whom?</label><input class="input" id="wt-who" placeholder="e.g. Sam"></div>
+  <div class="field"><label>Since</label><input class="input" type="date" id="wt-since"></div>
+  <button class="btn btn-primary" onclick="addWaiting()">Track it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-waiting')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-done"><div class="sheet"><div class="grip"></div><div class="sheet-title">Log a win ✨</div>
+  <div class="field"><label>What did you do? (anything counts)</label><input class="input" id="dn-text" placeholder="e.g. got out of bed, sent that text…"></div>
+  <button class="btn btn-primary" onclick="addDone()">Add it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-done')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-impulse"><div class="sheet"><div class="grip"></div><div class="sheet-title">Pause this impulse</div>
+  <div class="field"><label>What do you feel the urge to do?</label><input class="input" id="im-what" placeholder="e.g. buy those shoes"></div>
+  <div class="field"><label>What\u2019s the feeling behind it?</label><select class="select" id="im-emotion"><option>Bored</option><option>Anxious</option><option>Excited</option><option>Sad</option><option>Stressed</option><option>Celebrating</option><option>Not sure</option></select></div>
+  <button class="btn btn-primary" onclick="addImpulse()">Park it for 24h</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-impulse')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-habit"><div class="sheet"><div class="grip"></div><div class="sheet-title">Anchor a habit ⚓</div>
+  <input type="hidden" id="hb-idx">
+  <div class="field"><label>The tiny habit</label><input class="input" id="hb-name" placeholder="e.g. drink a glass of water"></div>
+  <div class="field"><label>After I already… (your anchor)</label><input class="input" id="hb-anchor" placeholder="e.g. make my coffee"></div>
+  <button class="btn btn-primary" onclick="saveHabit()">Anchor it</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-habit')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-project"><div class="sheet"><div class="grip"></div><div class="sheet-title">Add a project</div>
+  <div class="field"><label>Project name</label><input class="input" id="pj-name" placeholder="e.g. Tax return"></div>
+  <div class="field"><label>Status</label><select class="select" id="pj-status"><option>Active</option><option>Waiting</option><option>Someday</option><option>Done</option></select></div>
+  <div class="field"><label>Next action (optional)</label><input class="input" id="pj-next" placeholder="The very next step"></div>
+  <button class="btn btn-primary" onclick="addProject()">Add project</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-project')">Cancel</button>
+</div></div>
+
+
+<div class="sheet-ov" id="sheet-event"><div class="sheet"><div class="grip"></div><div class="sheet-title">Add an event</div>
+  <div class="field"><label>What\u2019s happening?</label><input class="input" id="ev-title" placeholder="e.g. Football practice"></div>
+  <div class="field-2"><div class="field"><label>Date</label><input class="input" type="date" id="ev-date"></div>
+  <div class="field"><label>Time (optional)</label><input class="input" id="ev-time" placeholder="e.g. 4pm"></div></div>
+  <div class="field"><label>Who\u2019s it for?</label><select class="select" id="ev-who"></select></div>
+  <button class="btn btn-primary" onclick="addEvent()">Add to calendar</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-event')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-kid"><div class="sheet"><div class="grip"></div><div class="sheet-title">Add a child</div>
+  <div class="field"><label>Their name</label><input class="input" id="kd-name" placeholder="e.g. Maya"></div>
+  <button class="btn btn-primary" onclick="addKid()">Add child</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-kid')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-kidtask"><div class="sheet"><div class="grip"></div><div class="sheet-title">Add a kid to-do</div>
+  <div class="field"><label>For which child?</label><select class="select" id="kt-kid"></select></div>
+  <div class="field"><label>What needs doing?</label><input class="input" id="kt-text" placeholder="e.g. PE kit for Thursday"></div>
+  <div class="field"><label>Type</label><select class="select" id="kt-kind"><option>School</option><option>Homework</option><option>Club / activity</option><option>Reminder</option><option>Other</option></select></div>
+  <button class="btn btn-primary" onclick="addKidTask()">Add to-do</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-kidtask')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-appt"><div class="sheet"><div class="grip"></div><div class="sheet-title">Add appointment</div>
+  <div class="field"><label>What\u2019s it for?</label><input class="input" id="ap-what" placeholder="e.g. Dentist check-up"></div>
+  <div class="field"><label>Who\u2019s it for?</label><select class="select" id="ap-who"></select></div>
+  <div class="field-2"><div class="field"><label>Date</label><input class="input" type="date" id="ap-date"></div>
+  <div class="field"><label>Where (optional)</label><input class="input" id="ap-place" placeholder="e.g. Clinic"></div></div>
+  <button class="btn btn-primary" onclick="addAppt()">Add appointment</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-appt')">Cancel</button>
+</div></div>
+
+<div class="sheet-ov" id="sheet-med"><div class="sheet"><div class="grip"></div><div class="sheet-title">Add medication</div>
+  <div class="field"><label>Medication / vitamin</label><input class="input" id="md-name" placeholder="e.g. Vitamin D"></div>
+  <div class="field"><label>For whom?</label><select class="select" id="md-who"></select></div>
+  <div class="field"><label>When / how often (optional)</label><input class="input" id="md-schedule" placeholder="e.g. Every morning"></div>
+  <button class="btn btn-primary" onclick="addMed()">Add medication</button>
+  <button class="btn btn-ghost" onclick="closeSheet('sheet-med')">Cancel</button>
+</div></div>
+
+<script>
+document.querySelectorAll('.sheet-ov').forEach(ov=>{ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open');});});
+</script>
+</body>
+</html>
